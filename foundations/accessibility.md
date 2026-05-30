@@ -79,6 +79,48 @@ These are standing rules applied to every project unless a decision log entry do
 
 ---
 
+## Cognitive Accessibility
+
+- Write at a plain language level — aim for Grade 8 or below for general audiences
+- Avoid jargon; if a technical term is necessary, define it on first use
+- Break complex information into chunks — use headings, short paragraphs, and lists over dense prose
+- Use progressive disclosure: show only what's needed now, reveal detail on demand
+- Labels and instructions are persistent — never rely on placeholder text alone to explain a field
+- Avoid time limits where possible; if unavoidable, allow extension
+- Consistent navigation and labelling across all pages — don't rename the same action in different places
+
+---
+
+## Focus Management for SPAs
+
+- On route change, move focus to the main heading (`h1`) or the top of the new content area
+- Announce page/view changes to screen readers via an `aria-live` region or by updating `document.title`
+- After a modal or drawer closes, return focus to the element that triggered it
+- After an inline action (e.g. form submit, item delete), move focus to the next logical element — never leave it stranded on a removed element
+- For infinite scroll or load-more patterns, place focus on the first newly loaded item
+
+---
+
+## Error Prevention
+
+- For destructive or irreversible actions, require explicit confirmation before proceeding
+- Where possible, support undo rather than confirmation dialogs — less friction, same safety net
+- Use forgiving inputs: accept common variations (e.g. phone numbers with or without spaces, dates in multiple formats)
+- Provide inline validation on blur, not only on submit
+- Summarise all errors at the top of the form as well as inline, so screen reader users get the full picture without re-traversing the form
+
+---
+
+## Accessible Loading and Empty States
+
+- Use `aria-busy="true"` on the container being updated while content is loading; set to `false` when complete
+- Avoid skeleton screens that contain interactive elements — they confuse screen readers
+- Empty states must have a text explanation, not just an illustration — describe what's missing and what the user can do next
+- Loading spinners need an accessible label: `<span aria-label="Loading" role="status">` or equivalent
+- For async actions (button triggers a network request), reflect state in the button itself: disabled + label change (e.g. "Saving…") rather than a separate spinner with no connection to the trigger
+
+---
+
 ## Testing checklist
 
 Before considering any project accessible:
@@ -89,3 +131,7 @@ Before considering any project accessible:
 - [ ] Colour contrast checked for all text and UI elements
 - [ ] Touch targets verified on a real device, not just in DevTools
 - [ ] `prefers-reduced-motion` tested (enable in OS accessibility settings)
+- [ ] Focus management tested on route changes and after modal/drawer close
+- [ ] Error prevention reviewed — destructive actions have confirmation or undo
+- [ ] Loading and empty states have appropriate ARIA attributes and text labels
+- [ ] Plain language check — no unexplained jargon, complex info is chunked
